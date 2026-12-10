@@ -28,14 +28,22 @@
   const msg = t => { const e = document.getElementById('boot-msg'); if (e) e.textContent = t; };
   const fromB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
   const q = new URLSearchParams(location.search), h = location.hash.match(/k=([A-Za-z0-9_-]+)/);
-  const k = q.get('k') || (h && h[1]) || localStorage.getItem('gate24.k');
-  if (!k) return msg('Bitte öffne die App über deinen persönlichen Einladungslink.');
-  localStorage.setItem('gate24.k', k);
+  const stored = localStorage.getItem('gate24.k');
+  const candidates = [...new Set([q.get('k'), h && h[1], stored].filter(Boolean))];
+  if (!candidates.length) return msg('Bitte öffne die App über deinen persönlichen Einladungslink.');
   try {
     const buf = new Uint8Array(await (await fetch('app.enc', { cache: 'no-cache' })).arrayBuffer());
-    const key = await crypto.subtle.importKey('raw', fromB64u(k), 'AES-GCM', false, ['decrypt']);
-    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
-    const app = JSON.parse(new TextDecoder().decode(plain));
+    let app = null;
+    for (const k of candidates) {          // neuer Link zuerst, sonst der gespeicherte Schlüssel
+      try {
+        const key = await crypto.subtle.importKey('raw', fromB64u(k), 'AES-GCM', false, ['decrypt']);
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
+        app = JSON.parse(new TextDecoder().decode(plain));
+        localStorage.setItem('gate24.k', k);   // erst nach erfolgreichem Entschlüsseln merken
+        break;
+      } catch (_) {}
+    }
+    if (!app) throw new Error('kein gültiger Schlüssel');
     window.__ROUTES = app.routes;
     document.body.innerHTML = app.body;
     const audio = Uint8Array.from(atob(app.audio), c => c.charCodeAt(0));

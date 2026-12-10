@@ -1,6 +1,6 @@
 // Offline-Cache. VERSION erhöhen, wenn App-Dateien geändert werden.
 // Kartenkacheln liegen in einem eigenen Speicher, der bei Updates erhalten bleibt.
-const VERSION = 'gate24-v30';
+const VERSION = 'gate24-v31';
 const TILES = 'gate24-tiles';
 const TILE_HOSTS = ['tiles.openfreemap.org', 'gibs.earthdata.nasa.gov'];
 const SHELL = [
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // App-Dateien: Netz zuerst (Updates kommen an), sonst Cache
   e.respondWith(
-    fetch(e.request, { cache: 'no-cache' }).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r; })
+    fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok && r.type === 'basic') { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
