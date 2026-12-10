@@ -549,3 +549,18 @@ body.mode-night #snow { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .cx-badge { animation: none; } }
 .cx .redact { overflow: hidden; white-space: nowrap; text-align: center; vertical-align: -2px; }
 .station .cipher { display: block; margin-top: 8px; font-size: 20px; font-weight: 700; color: var(--n-gold); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+
+/* Bordquiz über dem Ozean */
+.west {
+  position: absolute; left: 50%; top: 50%; z-index: 5; width: min(560px, calc(100% - 48px));
+  transform: translate(-50%, -46%); opacity: 0; transition: opacity .4s, transform .6s var(--ease-out);
+  background: rgba(14, 17, 22, .94); border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px;
+}
+.west.show { opacity: 1; transform: translate(-50%, -50%); }
+.west-q { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.west-a { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.west-a button { background: var(--n-tone); border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 600; transition: background-color .2s, transform .12s ease-out; }
+.west-a button:active { transform: scale(.97); }
+.west-a button.right { background: var(--n-gold); color: var(--n-ground); }
+.west-a button.wrong { background: #5a2a27; }
+.west-msg { min-height: 1.4em; color: var(--n-gold); font-size: 17px; }
