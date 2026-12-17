@@ -564,3 +564,97 @@ body.mode-night #snow { opacity: 1; }
 .west-a button.right { background: var(--n-gold); color: var(--n-ground); }
 .west-a button.wrong { background: #5a2a27; }
 .west-msg { min-height: 1.4em; color: var(--n-gold); font-size: 17px; }
+
+/* =========================================================
+   2b · Klaus, der Sicherheitstoaster
+   ========================================================= */
+#s-klaus { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.k-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 56px); align-items: stretch; }
+.k-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 0; }
+#toaster { width: 100%; max-width: 420px; max-height: 64vh; overflow: visible; }
+.k-mood { font-size: 15px; color: var(--n-dim); letter-spacing: .02em; }
+.k-mood b { color: var(--n-gold); font-weight: 600; }
+
+/* Teile, die sich bewegen */
+#toaster * { transform-box: fill-box; transform-origin: center; }
+#k-body { transform-origin: 50% 100%; }
+#toaster.boing #k-body { animation: k-boing .55s cubic-bezier(.3,1.6,.5,1); }
+@keyframes k-boing { 0% { transform: scale(1.06, .93); } 100% { transform: none; } }
+.k-eye { transition: transform .08s ease-out; }
+.k-eye.blink { transform: scaleY(.08); }
+.pupil { transition: transform .35s var(--ease-out); }
+.k-brow { transition: transform .45s cubic-bezier(.3,1.4,.5,1), stroke .4s; }
+#k-mouth { transition: opacity .1s; }
+#k-mouth-open { opacity: 0; transform: scaleY(.2); transition: transform .07s ease-out, opacity .1s; }
+#toaster.talk #k-mouth { opacity: 0; }
+#toaster.talk #k-mouth-open { opacity: 1; }
+.k-cheeks ellipse { fill: #ff8fa3; opacity: 0; transition: opacity .5s; }
+#k-lever { transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+#k-dial { transition: transform .6s var(--ease-out); }
+.k-dial-mark { transform-origin: 2px 10px; transition: transform .6s var(--ease-out); }
+.k-glow rect { fill: #ff7a1a; opacity: 0; transition: opacity .6s; }
+#k-smoke circle { fill: #c9ced6; opacity: 0; }
+.slice { transition: transform .9s cubic-bezier(.25,1.6,.45,1); }
+.k-burn { font: 800 30px var(--font); fill: #5a2d0c; opacity: .85; letter-spacing: .04em; }
+
+/* Laune */
+.mood-grummelig .k-brow.L { transform: translate(0, 6px) rotate(12deg); }
+.mood-grummelig .k-brow.R { transform: translate(0, 6px) rotate(-12deg); }
+.mood-misstrauisch .k-brow.L { transform: translate(0, 10px) rotate(4deg); }
+.mood-misstrauisch .k-brow.R { transform: translate(0, -8px) rotate(-10deg); }
+.mood-misstrauisch .k-eye.L { transform: scaleY(.55); }
+.mood-geschmeichelt .k-brow.L, .mood-lacht .k-brow.L { transform: translate(0, -10px) rotate(-8deg); }
+.mood-geschmeichelt .k-brow.R, .mood-lacht .k-brow.R { transform: translate(0, -10px) rotate(8deg); }
+.mood-geschmeichelt .k-cheeks ellipse, .mood-lacht .k-cheeks ellipse, .mood-gibt_nach .k-cheeks ellipse { opacity: .55; }
+.mood-empoert .k-brow.L { transform: translate(0, 10px) rotate(22deg); stroke: #8a1c1c; }
+.mood-empoert .k-brow.R { transform: translate(0, 10px) rotate(-22deg); stroke: #8a1c1c; }
+.mood-empoert #k-smoke circle { animation: k-smoke 1.6s ease-out infinite; }
+.mood-empoert #k-smoke circle:nth-child(2) { animation-delay: .5s; }
+.mood-empoert #k-smoke circle:nth-child(3) { animation-delay: 1s; }
+.mood-gibt_nach .k-brow.L { transform: translate(0, -6px) rotate(-16deg); }
+.mood-gibt_nach .k-brow.R { transform: translate(0, -6px) rotate(16deg); }
+.mood-empoert .k-dial-mark { transform: rotate(120deg); }
+.mood-lacht .k-dial-mark, .mood-gibt_nach .k-dial-mark { transform: rotate(-90deg); }
+@keyframes k-smoke { 0% { opacity: 0; transform: translateY(0) scale(.6); } 25% { opacity: .7; } 100% { opacity: 0; transform: translateY(-80px) scale(1.8); } }
+
+/* Denken = toasten */
+#toaster.heat #k-lever { transform: translateY(90px); }
+#toaster.heat .k-glow rect { opacity: .9; animation: k-glow 1.1s ease-in-out infinite alternate; }
+#toaster.heat #k-body { animation: k-hum .12s linear infinite; }
+@keyframes k-glow { to { opacity: .45; } }
+@keyframes k-hum { 50% { transform: translateX(.8px); } }
+#toaster.pop .s1 { transform: translateY(-120px) rotate(-14deg); }
+#toaster.pop .s2 { transform: translateY(-190px) rotate(9deg); }
+
+/* Chat */
+.k-chat { position: relative; display: flex; flex-direction: column; min-height: 0; gap: 14px; }
+.k-goal { font-size: 16px; color: var(--n-gold); }
+.k-log { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 8px; mask-image: linear-gradient(transparent, #000 24px); }
+.k-msg { max-width: 86%; font-size: 18px; line-height: 1.42; padding: 12px 17px; border-radius: 22px; animation: k-in .45s var(--ease-out) both; overflow-wrap: anywhere; }
+.k-msg.from-k { align-self: flex-start; background: var(--n-tone); border-bottom-left-radius: 7px; }
+.k-msg.me { align-self: flex-end; background: var(--n-ivory); color: var(--n-ground); border-bottom-right-radius: 7px; }
+.k-msg i { color: var(--n-gold); font-style: italic; }
+.k-msg.typing { color: var(--n-dim); }
+@keyframes k-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.k-input { display: flex; gap: 10px; align-items: center; background: var(--n-tone); border-radius: 999px; padding: 6px 6px 6px 20px; }
+.k-input input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--n-ivory); font-size: 18px; padding: 10px 0; }
+.k-input input::placeholder { color: rgba(243,237,226,.4); }
+.k-send { width: 46px; height: 46px; border-radius: 50%; background: var(--n-gold); color: var(--n-ground); font-size: 22px; font-weight: 700; flex: none; transition: transform .12s, opacity .2s; }
+.k-send:active { transform: scale(.92); }
+.k-input.busy .k-send { opacity: .35; pointer-events: none; }
+.k-code { position: absolute; inset: 0; background: var(--n-ground); display: flex; flex-direction: column; justify-content: center; gap: 14px; animation: k-in .7s var(--ease-out) both; }
+.k-digits { display: flex; gap: 14px; }
+.k-digits span { width: 1.3em; text-align: center; font-size: clamp(64px, 10vw, 110px); font-weight: 800; letter-spacing: -.03em; color: var(--n-ivory); background: var(--n-tone); border-radius: 18px; padding: 6px 0; animation: k-flip .8s cubic-bezier(.3,1.5,.5,1) both; }
+.k-digits span:nth-child(2) { animation-delay: .18s; }
+.k-digits span:nth-child(3) { animation-delay: .36s; }
+@keyframes k-flip { from { opacity: 0; transform: rotateX(90deg); } }
+
+@media (max-width: 760px), (orientation: portrait) and (max-width: 900px) {
+  .k-wrap { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+  #toaster { max-height: 30vh; }
+  .k-stage { padding-top: 96px; }
+  .k-mood { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #toaster *, .k-msg, .k-digits span { animation: none !important; transition: none !important; }
+}
