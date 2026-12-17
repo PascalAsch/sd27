@@ -597,6 +597,15 @@ body.mode-night #snow { opacity: 1; }
 .slice { transition: transform .9s cubic-bezier(.25,1.6,.45,1); }
 .k-burn { font: 800 30px var(--font); fill: #5a2d0c; opacity: .85; letter-spacing: .04em; }
 
+.k-locks { display: flex; gap: 8px; }
+.k-locks span { display: flex; align-items: center; gap: 7px; font-size: 13px; letter-spacing: .02em; color: var(--n-dim); background: var(--n-tone); padding: 6px 12px 6px 9px; border-radius: 999px; transition: color .4s, background .4s; }
+.k-locks i { width: 9px; height: 9px; border-radius: 50%; background: #c2402f; box-shadow: 0 0 8px rgba(194,64,47,.8); transition: background .4s, box-shadow .4s; }
+.k-locks em { font-style: normal; }
+.k-locks span.on { color: var(--n-ivory); }
+.k-locks span.on i { background: #5fd38a; box-shadow: 0 0 10px rgba(95,211,138,.9); }
+.k-locks span.fresh { animation: k-lock .9s cubic-bezier(.3,1.6,.5,1); }
+@keyframes k-lock { 0% { transform: scale(.7); } 60% { transform: scale(1.15); } 100% { transform: none; } }
+
 /* Laune */
 .mood-grummelig .k-brow.L { transform: translate(0, 6px) rotate(12deg); }
 .mood-grummelig .k-brow.R { transform: translate(0, 6px) rotate(-12deg); }
