@@ -731,3 +731,74 @@ body.mode-night #snow { opacity: 1; }
   .k-locks { grid-row: 3; grid-column: 2; flex-wrap: wrap; }
   .k-wrap { gap: 14px; }
 }
+
+/* =========================================================
+   Event-App „Security Days +1“ – v3 (Cyber-Konferenz, dunkel)
+   ========================================================= */
+.corp { background: #070b14; color: #e6edf7; --cy: #4fd1ff; --cy-dim: rgba(79,209,255,.55); --line: rgba(140,170,210,.12); --mut: #8b97aa; }
+.cx-grid { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px; mask-image: radial-gradient(120% 80% at 70% 20%, #000 30%, transparent 85%); -webkit-mask-image: radial-gradient(120% 80% at 70% 20%, #000 30%, transparent 85%); }
+.cx-scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--cy); opacity: .35; box-shadow: 0 0 18px 4px rgba(79,209,255,.35); animation: cx-scan 7s linear infinite; }
+@keyframes cx-scan { from { transform: translateY(-10vh); } to { transform: translateY(110vh); } }
+.corp .cx { position: relative; z-index: 1; gap: 26px; }
+
+.corp .cx-mark { font-size: 15px; letter-spacing: .22em; color: #e6edf7; }
+.corp .cx-mark b { font-weight: 800; }
+.corp .cx-mark i { color: var(--cy); letter-spacing: 0; margin-left: 6px; }
+.corp .cx-user { background: rgba(255,255,255,.05); color: var(--mut); border: 1px solid var(--line); font-size: 14px; }
+.corp .cx-dot { background: #3ee08f; box-shadow: 0 0 8px #3ee08f; }
+
+.cx-ticker { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.cx-ticker-in { display: flex; width: max-content; animation: cx-tick 38s linear infinite; }
+.cx-ticker span { font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--mut); padding: 0 22px; white-space: nowrap; }
+.cx-ticker span::before { content: "◆"; color: var(--cy); margin-right: 22px; font-size: 8px; vertical-align: 2px; }
+@keyframes cx-tick { to { transform: translateX(-50%); } }
+
+.corp .cx-hero { grid-template-columns: 1fr 340px; gap: 40px; }
+.cx-kicker { display: inline-flex; align-items: center; gap: 10px; font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--cy); margin-bottom: 22px; }
+.cx-blink { width: 8px; height: 8px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 10px var(--cy); animation: cx-blink 1.4s steps(1) infinite; }
+@keyframes cx-blink { 50% { opacity: .2; } }
+.corp .cx-title h1 { color: #f4f7fb; font-size: clamp(68px, 10.5vw, 136px); }
+.corp .cx-title h1 sup { color: var(--cy); text-shadow: 0 0 24px rgba(79,209,255,.5); }
+.corp .cx-lead { color: var(--mut); font-size: 20px; line-height: 1.45; max-width: 26em; }
+.corp .cx-btn { background: var(--cy); color: #04121c; box-shadow: 0 0 0 0 rgba(79,209,255,.5); animation: cx-pulse 2.6s ease-out infinite; }
+.corp .cx-btn:not([disabled]):hover { background: #8ae3ff; }
+.corp .cx-btn[disabled] { background: rgba(255,255,255,.08); color: var(--mut); animation: none; border: 1px solid var(--line); }
+@keyframes cx-pulse { 0% { box-shadow: 0 0 0 0 rgba(79,209,255,.45); } 70%, 100% { box-shadow: 0 0 0 18px rgba(79,209,255,0); } }
+.corp .cx-note { color: var(--mut); }
+
+.cx-badge-wrap { transition: transform .5s var(--ease-out); transform-style: preserve-3d; --shine: 50%; }
+.corp .cx-badge { box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
+.cx-shine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent calc(var(--shine) - 22%), rgba(255,255,255,.75) var(--shine), rgba(120,220,255,.5) calc(var(--shine) + 6%), transparent calc(var(--shine) + 24%)); }
+
+.cx-label { display: block; font: 600 11.5px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--mut); }
+.cx-count-wrap { display: flex; flex-direction: column; gap: 12px; }
+.corp .cx-count { background: transparent; border: 1px solid var(--line); border-radius: 22px; padding: 22px 28px; }
+.corp .cx-count div + div { border-left: 1px solid var(--line); padding-left: 22px; }
+.corp .cx-count b { color: #f4f7fb; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; font-size: clamp(38px, 5.6vw, 66px); letter-spacing: -.02em; }
+.corp .cx-count div:last-child b { color: var(--cy); }
+.corp .cx-count span { color: var(--mut); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+
+.cx-status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cx-card { border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-height: 118px; }
+.cx-card b { font-size: 20px; font-weight: 700; color: #f4f7fb; letter-spacing: -.01em; }
+.cx-card small { font-size: 13px; color: var(--mut); }
+.cx-bars { display: flex; gap: 5px; margin-top: auto; }
+.cx-bars i { flex: 1; height: 6px; border-radius: 3px; background: var(--cy); box-shadow: 0 0 8px rgba(79,209,255,.6); }
+.cx-hex { margin-top: auto; font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--cy-dim); letter-spacing: .06em; }
+.corp .redact { background: #1b2433; color: var(--cy); border: 1px solid var(--line); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.corp .redact.scr { background: #0f2a3a; }
+.corp .cx-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #5d6879; font-size: 12.5px; padding-top: 6px; border-top: 1px solid var(--line); }
+.cx-sys { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: #3ee08f; letter-spacing: .06em; }
+.cx-sys::before { content: "● "; }
+
+@media (max-width: 900px) {
+  .corp .cx-hero { grid-template-columns: 1fr; }
+  .cx-badge-wrap { max-width: 340px; width: 100%; margin: 0 auto; }
+  .cx-status { grid-template-columns: 1fr; }
+  .cx-card { min-height: 0; }
+}
+@media (max-width: 600px) { .corp .cx-count div + div { padding-left: 12px; } .corp .cx-count { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .cx-scan, .cx-ticker-in, .cx-blink, .corp .cx-btn { animation: none; } }
