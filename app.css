@@ -1348,3 +1348,17 @@ body.mode-weird { background: #f1f3ef; color: #12211c; }
 @keyframes deny { 0% { opacity: 0; transform: translateX(-12px); } 40% { opacity: 1; transform: translateX(10px); } 100% { transform: none; } }
 
 .rv .btn { align-self: center; }
+
+/* Selfie: immer erreichbar. Mittig, scrollt notfalls, im Querformat zweispaltig. */
+#s-bio .bio-wrap { margin: auto; flex: none; padding-block: 28px 12px; }
+#s-bio .bio-cam { width: min(64vw, 340px, 42dvh); }
+@media (min-aspect-ratio: 1/1) {
+  #s-bio .bio-wrap { width: min(980px, 100%); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(32px, 6vw, 80px); row-gap: 14px; align-content: center; align-items: start; justify-items: start; text-align: left; }
+  #s-bio .bio-wrap > * { grid-column: 2; }
+  #s-bio .bio-cam { grid-column: 1; grid-row: 1 / span 6; align-self: center; width: min(40vw, 420px, 62dvh); }
+  #s-bio .bio-status { align-self: start; min-height: 8.4em; }
+  #s-bio .bio-alt { justify-content: flex-start; }
+}
+
+/* Sicherheitsnetz: auf niedrigen Bildschirmen (Browser mit Leisten) bleibt jeder Knopf per Scrollen erreichbar. */
+#s-xray, #s-pack, #s-quiz, #s-puzzle, #s-board, #s-pass { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
