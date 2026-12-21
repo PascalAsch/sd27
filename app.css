@@ -888,7 +888,7 @@ body.mode-night #snow { opacity: 1; }
   --n-rise:   #1c212c;
   --n-line:   rgba(243, 237, 226, .10);
   --n-gold-hi:#f0d49b;
-  --serif: "Didot", "Bodoni 72", "Bodoni MT", "New York", ui-serif, Georgia, serif;
+  --serif: "Didot", "Bodoni 72", "Bodoni MT", ui-serif, Georgia, serif;
   --script: "Snell Roundhand", "Savoye LET", "Zapfino", cursive;
   --ease-spring: cubic-bezier(.3, 1.4, .5, 1);
 }
