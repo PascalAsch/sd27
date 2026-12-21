@@ -1,11 +1,11 @@
 {
-  "name": "Security Days +1",
-  "short_name": "Security Days",
+  "name": "Toastothek",
+  "short_name": "Toastothek",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#fbf9f3",
+  "theme_color": "#fbf9f3",
   "icons": [
     {
       "src": "assets/icon-192.png",
