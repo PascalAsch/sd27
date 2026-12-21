@@ -1,6 +1,6 @@
 // Offline-Cache. VERSION erhöhen, wenn App-Dateien geändert werden.
 // Kartenkacheln liegen in einem eigenen Speicher, der bei Updates erhalten bleibt.
-const VERSION = 'gate24-v41';
+const VERSION = 'gate24-v42';
 const TILES = 'gate24-tiles';
 const TILE_HOSTS = ['tiles.openfreemap.org', 'gibs.earthdata.nasa.gov'];
 const SHELL = [
