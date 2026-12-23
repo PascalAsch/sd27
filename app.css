@@ -1452,3 +1452,5 @@ body.mode-weird { background: #f1f3ef; color: #12211c; }
 @media (prefers-reduced-motion: reduce) { #s-puzzle .pz-tipps li.neu { animation: none; } }
 #s-puzzle .pz-lead2 { max-width: 44em; }
 #s-puzzle .variant:has(#pz-full:not([hidden])) .pz-lead, #s-puzzle .variant:has(#pz-full:not([hidden])) .pz-lead2 { display: none; }
+
+.mp-wetter { margin-top: 18px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #16191e; }
