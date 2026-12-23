@@ -1168,7 +1168,7 @@ body.mode-night::after {
 body.kb #s-klaus, body.kb #s-puzzle { top: var(--vvt, 0); bottom: auto; height: var(--vvh, 100%); padding-top: 14px; padding-bottom: 10px; }
 body.kb #toaster { max-height: calc(var(--vvh, 100vh) - 130px); }
 body.kb .journey { opacity: 0; }
-body.kb #s-puzzle .pz, body.kb #s-puzzle .sound-note, body.kb #s-puzzle .h { display: none; }
+body.kb #s-puzzle .pz, body.kb #s-puzzle .pz-tipps, body.kb #s-puzzle .pz-lead2, body.kb #s-puzzle .sound-note, body.kb #s-puzzle .h { display: none; }
 
 @media (max-width: 700px) {
   .hub .hub-head { align-items: flex-start; }
@@ -1438,3 +1438,17 @@ body.mode-weird { background: #f1f3ef; color: #12211c; }
 .wa-box button:active { transform: scale(.98); }
 #wa-leer { background: #a3342a; }
 #wa-zu { background: #e4e0d3; color: #17322c; }
+
+/* ---------- Letzte Freigabe: nur andeuten, Tipps auf Wunsch ---------- */
+#s-puzzle .variant { gap: 20px; }
+#s-puzzle .pz[hidden] { display: none; }
+#s-puzzle .pz-lead { font-family: var(--serif); font-size: clamp(26px, 3.1vw, 36px); line-height: 1.25; max-width: 24em; color: var(--n-ivory); }
+#s-puzzle .pz-tipps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 40em; }
+#s-puzzle .pz-tipps:empty { display: none; }
+#s-puzzle .pz-tipps li { font-size: 19px; line-height: 1.45; color: var(--n-gold-hi); padding-left: 18px; box-shadow: inset 2px 0 0 var(--n-gold); }
+#s-puzzle .pz-tipps li.neu { animation: rise .7s var(--ease-out) both; }
+#s-puzzle .pz-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+#btn-tipp:disabled { opacity: .55; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { #s-puzzle .pz-tipps li.neu { animation: none; } }
+#s-puzzle .pz-lead2 { max-width: 44em; }
+#s-puzzle .variant:has(#pz-full:not([hidden])) .pz-lead, #s-puzzle .variant:has(#pz-full:not([hidden])) .pz-lead2 { display: none; }
