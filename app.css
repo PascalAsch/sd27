@@ -1454,3 +1454,20 @@ body.mode-weird { background: #f1f3ef; color: #12211c; }
 #s-puzzle .variant:has(#pz-full:not([hidden])) .pz-lead, #s-puzzle .variant:has(#pz-full:not([hidden])) .pz-lead2 { display: none; }
 
 .mp-wetter { margin-top: 18px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #16191e; }
+
+/* ---------- Toastothek ab 18 Uhr: Der Blister liegt bereit ---------- */
+.duftet .wx-box { transform: translate(-6px, -34px) scale(.9); opacity: .92; }
+.duftet .wx-blister { animation: none; transform: translate(76px, 92px) rotate(-3deg) scale(1.44); }
+.duftet .wx-heat-note { color: var(--w-ink); font-size: 18px; font-weight: 600; line-height: 1.4; }
+.wx-dosis { background: var(--w-acc); color: var(--w-on-acc); padding: 12px 14px; }
+.wx-dosis[hidden] { display: none; }
+.sl { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.sl:focus-visible .sl-hole { stroke: #12211c; stroke-width: 6; }
+.sl-hole { fill: #aeb7bd; }
+.sl-in { transform-box: fill-box; transform-origin: 50% 60%; transition: transform .5s cubic-bezier(.3, 0, .2, 1), opacity .35s .12s; }
+.sl:active .sl-in { transform: scale(.93); transition-duration: .08s; }
+.sl.leer { cursor: default; }
+.sl.leer .sl-in { transform: translateY(-46px) scale(1.25); opacity: 0; }
+.sl.wackelt:not(.leer) .sl-in { animation: sl-wackel 3.2s ease-in-out infinite; }
+@keyframes sl-wackel { 0%, 72%, 100% { transform: rotate(0); } 78% { transform: rotate(-7deg); } 84% { transform: rotate(7deg); } 90% { transform: rotate(-4deg); } 95% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .sl-in { transition: none; } .sl.wackelt:not(.leer) .sl-in { animation: none; transform: scale(1.12); } }
